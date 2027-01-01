@@ -1,0 +1,26 @@
+PHOTOS
+CC0 photos are free to use without credit. CC BY-SA photos need the credit shown on the page: keep it.
+Replace these with photos of your own show apartment when you have them, under the same file names.
+
+living: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/6043312/photo-image-public-domain-table-living-room
+library: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/6043322/photo-image-public-domain-table-living-room
+dining: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/6043337/photo-image-public-domain-table-living-room
+seating: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/6043332/photo-image-public-domain-table-living-room
+corner: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/6043351/photo-image-public-domain-wood-table
+kitchen: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/5924425/photo-image-public-domain-kitchen-living-room
+kitchen2: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/6039071/photo-image-public-domain-minimal-wood
+bath: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/6043330/photo-image-public-domain-living-room
+bedroom2: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/6036396/photo-image-public-domain-wood-house
+gymview: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/5964869/hotel-fitness
+pool: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/8812083/indoor-swimming-pool-aroma-lifestyle-hotel
+sofa: CC0, Kristin Hardwick, https://stocksnap.io/photo/interior-design-HIH67XC5G0
+bedroom: CC0, World Travel Adventures, https://stocksnap.io/photo/modern-room-ORRHZ1VULX
+islamabad: CC BY-SA 4.0, Ghezwan274, https://commons.wikimedia.org/wiki/File:Icons_of_Islamabad.jpg
+bath2: CC0, rawpixel public domain collection, https://www.rawpixel.com/image/6043329/photo-image-public-domain-room-interior
+centaurus: CC BY-SA 3.0, Obaid747, https://commons.wikimedia.org/wiki/File:First_Mega_Mall_of_Islamabad_-_Centaurus.JPG
+
+360 TOUR (images/tour-*.jpg)
+All CC0, photographed by Greg Zaal for Poly Haven, colours adjusted.
+living: https://polyhaven.com/a/lythwood_lounge
+bedroom: https://polyhaven.com/a/hotel_room
+bathroom: https://polyhaven.com/a/modern_bathroom

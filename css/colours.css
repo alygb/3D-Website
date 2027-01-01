@@ -1,0 +1,71 @@
+/* =====================================================================
+   COLOURS
+   The scheme is chosen at the top of index.html:  <html data-colours="midnight">
+   Ready schemes: midnight, blue, ink, wine, copper, green.
+   To look at one without changing anything, add ?colours=wine to the address.
+
+     night  page            dusk   every second band     gold   buttons and accents
+     pale   text            mist   quieter text          deep   footer and dark areas
+     warm   buttons on the photographs                   soft2  text on dark areas
+     ink, acc   lines on plans, map and brochure: always dark, they sit on white
+   ===================================================================== */
+:root,[data-colours=blue]{--night:#fff;--dusk:#eef3fa;--gold:#1546a0;--over:#0f3680;--pale:#0d1f3d;--mist:#4d5d79;--deep:#071b3d;--warm:#ffd27a;--soft2:#b9c8e2;--panel:rgba(255,255,255,.96);--field:#fff;--ink:#0d1f3d;--acc:#1546a0;--err:#a8260f}
+[data-colours=midnight]{--night:#fff;--dusk:#f4f3f0;--gold:#12305c;--over:#1d4480;--pale:#13203a;--mist:#566075;--deep:#0b1c38;--warm:#e7c48d;--soft2:#b8c3d6;--panel:#fff;--field:#fff;--ink:#13203a;--acc:#12305c;--err:#a8260f;--brass:#a87b3d}
+[data-colours=ink]{--night:#fff;--dusk:#f1f1f0;--gold:#171717;--over:#3a3a3a;--pale:#171717;--mist:#5a5a5a;--deep:#101010;--warm:#fff;--soft2:#c4c4c4;--panel:rgba(255,255,255,.96);--field:#fff;--ink:#171717;--acc:#171717;--err:#a8260f}
+[data-colours=wine]{--night:#fff;--dusk:#f7f0f2;--gold:#7d1c36;--over:#611226;--pale:#2c1018;--mist:#6b535a;--deep:#2a0912;--warm:#f6d3b0;--soft2:#dcbfc7;--panel:rgba(255,255,255,.96);--field:#fff;--ink:#2c1018;--acc:#7d1c36;--err:#a8260f}
+[data-colours=copper]{--night:#12161b;--dusk:#1a2027;--gold:#e3a765;--over:#f0bc82;--pale:#f2eee8;--mist:#a9b0ba;--deep:#090b0e;--warm:#e3a765;--soft2:#a9b0ba;--panel:rgba(18,22,27,.95);--field:#232a33;--ink:#1d232b;--acc:#8a5418;--err:#ff9d85}
+[data-colours=green]{--night:#fbfaf6;--dusk:#f0eee5;--gold:#14523d;--over:#1c6a50;--pale:#143a2d;--mist:#52665d;--deep:#0c2b21;--warm:#f0dcb4;--soft2:#c9dbd2;--panel:rgba(253,252,248,.96);--field:#fff;--ink:#143a2d;--acc:#14523d;--err:#a8260f}
+:root{--light:var(--gold);--sky:var(--deep);--rule:color-mix(in srgb,var(--pale) 19%,transparent);--tint:color-mix(in srgb,var(--gold) 10%,transparent)}
+body{color-scheme:light}[data-colours=copper] body{color-scheme:dark}
+.btn:hover{background:var(--over)}.btn.ghost{background:var(--tint)}.btn.ghost:hover{background:color-mix(in srgb,var(--gold) 19%,transparent)}
+.sq:hover{background:var(--tint)}
+
+/* Over the photographs */
+.top:not(.solid){--pale:#fff;--gold:var(--warm);--over:#fff;--night:var(--deep);color:#fff}
+.top.solid{background:color-mix(in srgb,var(--night) 97%,transparent);box-shadow:0 1px 0 var(--rule)}.top.solid.open{background:var(--night)}
+.hero{color:#fff}
+.intro h1,.intro p{text-shadow:0 1px 22px rgba(4,12,26,.5)}
+.card{background:var(--panel);color:var(--pale)}
+.ctrl,.avBtn{color:var(--pale)}.ctrl .sq,.avBtn{background:var(--panel)}.ctrl .sq:hover,.avBtn:hover{background:var(--night)}
+.veil,.on3d .veil{background:linear-gradient(90deg,rgba(4,12,26,.42),transparent 46%)}
+.hero.tall{background:linear-gradient(#00235d 40%,var(--deep) 70%)}
+.hero.tall.on3d .veil{background:linear-gradient(rgba(4,12,26,.42),transparent 18%,transparent 50%,color-mix(in srgb,var(--deep) 90%,transparent) 74%,var(--deep))}
+
+/* Pages */
+#fType button,.more{background:var(--tint)}
+.f:hover,.f.sel{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 15%,transparent),transparent)}
+.enq{background:var(--night);color:var(--pale)}.enq .lead,.contact dt{color:var(--mist)}.contact div{border-color:var(--rule)}
+form input,form select,form textarea{background:var(--field);color:var(--pale);border:1px solid var(--rule);color-scheme:inherit}
+.enq .btn{background:var(--gold);color:var(--night)}.enq .btn:hover{background:var(--over)}
+.enq .btn.ghost{background:var(--tint);color:var(--pale)}.enq .btn.ghost:hover{background:color-mix(in srgb,var(--gold) 19%,transparent)}
+.enq :focus-visible{outline-color:var(--gold)}
+.bro{--night:#fff;--pale:var(--ink);--mist:color-mix(in srgb,var(--ink) 72%,#fff);--gold:var(--acc);color-scheme:light}
+
+/* Footer */
+.foot{background:var(--deep);color:#fff;overflow:hidden}
+.foot a{text-decoration:none}.foot a:hover{text-decoration:underline;text-underline-offset:5px}.foot :focus-visible{outline-color:var(--warm)}
+.fMain{max-width:1320px;margin:auto;padding:clamp(56px,7vw,104px) 0 0;width:calc(100% - var(--gut)*2);display:grid;grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,.7fr)) minmax(0,1.15fr);gap:44px clamp(28px,4vw,64px)}
+.foot .fname{font-size:clamp(40px,4.6vw,68px);line-height:1;color:#fff}
+.fLead p+p{margin-top:16px;color:var(--soft2);max-width:34ch}
+.foot .btn{margin-top:26px;background:var(--warm);color:var(--deep)}.foot .btn:hover{background:#fff;text-decoration:none}
+.foot h3{font:400 22px/1.2 Tower,"Arial Narrow",sans-serif;margin:0 0 10px}
+.fCol a,.fCol p{display:block;padding:7px 0;color:var(--soft2)}.fCol a:hover{color:#fff}.fCol .tel{font-size:22px;color:#fff;white-space:nowrap}
+.fSky{display:block;width:100%;height:clamp(190px,19vw,300px);margin-top:clamp(16px,3vw,40px);stroke:var(--soft2);stroke-width:1.3;fill:none}
+.fSky .hill{fill:color-mix(in srgb,var(--soft2) 9%,var(--deep));stroke:none}.fSky .hill2{fill:color-mix(in srgb,var(--soft2) 17%,var(--deep));stroke:none}
+.fSky .low{fill:var(--deep);stroke-opacity:.5}.fSky .mark{fill:var(--deep);stroke-opacity:.95}.fSky .lamp{stroke:var(--warm);stroke-width:2.6;stroke-linecap:butt}
+.fEnd{border-top:1px solid color-mix(in srgb,var(--soft2) 45%,transparent)}
+.fEnd>div{max-width:1320px;margin:auto;width:calc(100% - var(--gut)*2);padding:24px 0 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px clamp(28px,4vw,64px);font-size:14px;line-height:1.55;color:var(--soft2)}
+.fEnd .sample{color:#fff}
+@media(max-width:1000px){.fMain{grid-template-columns:repeat(2,minmax(0,1fr))}.fLead{grid-column:1/-1}}
+@media(max-width:860px){.fMain .fTalk{grid-column:1/-1}.fEnd>div{grid-template-columns:minmax(0,1fr)}}
+
+/* Copper only: a dark map, and an outline so the button stands out on black */
+[data-colours=copper] .avBtn{box-shadow:inset 0 0 0 1.5px var(--gold)}
+[data-colours=copper] #mapArt{--ink:#f2eee8;--acc:#e3a765;background:#1d242c}
+[data-colours=copper] #mapArt text{fill:#f2eee8;stroke:#1d242c}
+[data-colours=copper] #mapArt .hills{fill:#24362f}[data-colours=copper] #mapArt .lake{fill:#1f4154}
+[data-colours=copper] #mapArt .r3{stroke:#38424e}[data-colours=copper] #mapArt .r2{stroke:#465260}[data-colours=copper] #mapArt .r1c{stroke:#1d242c}[data-colours=copper] #mapArt .r1{stroke:#8d6c45}
+[data-colours=copper] #mapArt .rn text{fill:#a9b0ba}[data-colours=copper] #mapArt .area{fill:#a3c7b0}[data-colours=copper] #mapArt .area.w{fill:#a5cfe2}
+[data-colours=copper] #mapArt .pin circle{fill:#12161b;stroke:#e3a765}[data-colours=copper] #mapArt .pin.hot circle{fill:#e3a765}[data-colours=copper] #mapArt .pin.hot .n{fill:#12161b}
+[data-colours=copper] #mapArt .home .w{stroke:#12161b}
+[data-colours=copper] .credit{background:rgba(18,22,27,.85);color:#d5d9de}

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Make an offline copy of a panorama</title>
+<meta name="viewport" content="width=device-width"><meta name="robots" content="noindex">
+<body style="font:17px/1.6 system-ui;max-width:620px;margin:60px auto;padding:0 20px;background:#041639;color:#f3e8d3">
+<h1>Make an offline copy of a panorama</h1>
+<p>Needed only if you want the inside view to work when index.html is opened by double-click. On a normal website the picture is used directly.</p>
+<p><label>Choose your 2:1 panorama (JPG): <input type="file" id="f" accept="image/jpeg,image/png,image/webp"></label></p>
+<p id="o" role="status"></p>
+<script>
+document.getElementById('f').onchange=function(){var f=this.files[0],o=document.getElementById('o');if(!f)return;var r=new FileReader();
+r.onload=function(){var i=new Image();i.onload=function(){var n=f.name.replace(/\.\w+$/,'')+'-offline.js',a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob(['window.PANO_LAST="'+r.result+'";\n'],{type:'text/javascript'}));a.download=n;a.textContent='Save '+n;a.style.color='#dcb777';
+o.textContent='Size '+i.naturalWidth+' x '+i.naturalHeight+(i.naturalWidth===2*i.naturalHeight?'. This is 2:1. ':'. Warning: this is not 2:1, so it will look distorted. ');o.append(a,'. Put it in the images folder and set its path in floors.js.')};i.src=r.result};r.readAsDataURL(f)}
+</script></body></html>

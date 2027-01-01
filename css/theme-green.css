@@ -1,0 +1,31 @@
+/* White and deep green. To go back to navy and gold, delete the line for this
+   file in index.html. */
+:root{
+  --night:#fbfaf6; --dusk:#f0eee5; --gold:#14523d; --pale:#143a2d; --mist:#52665d; --light:#14523d;
+  --rule:rgba(20,58,45,.18); --sky:#0c2b21; --deep:#0c2b21; --brass:#b98f4e;
+}
+body{color-scheme:light}
+.btn:hover{background:#1c6a50}.btn.ghost{background:rgba(20,82,61,.1)}.btn.ghost:hover{background:rgba(20,82,61,.18)}
+.sq:hover{background:rgba(20,82,61,.1)}
+/* Over the photographs: light text, white card */
+.top:not(.solid){--pale:#fdfbf5;--gold:#f0dcb4;--night:#0c2b21;color:var(--pale)}
+.top.solid{background:rgba(251,250,246,.97);box-shadow:0 1px 0 var(--rule)}
+.top.solid.open{background:var(--night)}
+.hero{color:#fdfbf5}
+.intro h1,.intro p{text-shadow:0 1px 22px rgba(6,22,16,.45)}
+.card{background:rgba(253,252,248,.97);color:var(--pale)}
+.line,.hero.day .line{background:#fdf6e0}
+.ctrl{color:var(--pale)}.ctrl .sq,.dn{background:rgba(253,252,248,.94)}.ctrl .sq:hover{background:#fff}
+.on3d .veil{background:linear-gradient(90deg,rgba(5,20,16,.40),transparent 46%)}
+.hero.day .veil{background:linear-gradient(90deg,rgba(9,26,18,.46),rgba(9,26,18,.18) 32%,transparent 54%),linear-gradient(rgba(9,26,18,.30),transparent 14%)}
+.veil{background:linear-gradient(90deg,rgba(5,20,16,.4),transparent 46%)}
+.hero.tall{background:linear-gradient(#00235d 40%,var(--deep) 70%)}
+.hero.tall.on3d .veil{background:linear-gradient(rgba(5,20,16,.42),transparent 18%,transparent 50%,rgba(12,43,33,.90) 74%,var(--deep))}
+/* Pages */
+#fType button,.more{background:rgba(20,82,61,.08)}
+.f:hover,.f.sel{background:linear-gradient(90deg,rgba(20,82,61,.13),rgba(20,82,61,.02))}
+.enq{color:#fbfaf6}.enq .lead{color:#c9dbd2}
+.contact div{border-color:rgba(251,250,246,.25)}.contact dt{color:#c9dbd2}
+form input,form select,form textarea{background:#fff;color:#143a2d}
+.enq .btn{color:#14523d}.enq .btn:hover{background:#e9e4d3}
+.enq .btn.ghost{background:rgba(251,250,246,.14);color:#fbfaf6}.enq .btn.ghost:hover{background:rgba(251,250,246,.24)}

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-colours="midnight">
+<head>
+<meta charset="utf-8">
+<title>Hunza Associates, Islamabad</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hunza Associates: 45 residential floors in Islamabad. Choose a floor on the tower, see its details and look inside in 360 degrees.">
+<meta property="og:title" content="Hunza Associates, Islamabad">
+<meta property="og:description" content="Choose a floor on the tower and look inside in 360 degrees.">
+<meta property="og:image" content="images/building-evening.jpg">
+<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0b1c38">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1c38'/%3E%3Cpath d='M10 4l12 4v20H10z' fill='%23e7c48d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/colours.css">
+<link rel="stylesheet" href="css/design.css">
+<link rel="stylesheet" href="css/studio.css">
+<script>(function(){var c=/[?&]colours=(\w+)/.exec(location.search);if(c)document.documentElement.setAttribute('data-colours',c[1]);})();</script>
+</head>
+<body>
+<a class="skip" href="#floors">Skip to the list of floors</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#tower">
+    <svg viewBox="0 0 18 30" aria-hidden="true"><path d="M1 1l16 5v23H1z"/><path d="M5 10h8M5 14h8M5 18h8M5 22h8"/></svg>
+    <span data-p="name">Hunza Associates</span>
+  </a>
+  <button class="savedBtn" id="savedBtn" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14l-5-4-5 4z"/></svg><span>Saved</span> <b id="savedN">0</b></button>
+  <a class="btn goVisit" id="goVisit" href="#visit">Book a visit</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="#residences">Residences</a>
+    <a href="#plans">Floor plans</a>
+    <a href="#floors">Floors</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#location">Location</a>
+    <a href="#payment">Payment</a>
+    <a href="#trust">Buying</a>
+    <a href="#faq">Questions</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= TOWER ================= -->
+<section class="hero" id="tower" aria-label="Choose a floor on the tower">
+  <div class="stage" id="stage">
+    <img id="imgEvening" alt="The tower at dusk in Islamabad, with the Margalla Hills behind it" draggable="false">
+    <div id="offLayer" aria-hidden="true"></div>
+    <div id="avail" aria-hidden="true"></div>
+    <div id="strips" aria-hidden="true"></div>
+  </div>
+  <canvas class="view3d" id="view3d" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="hit" id="hit" role="slider" tabindex="0" aria-label="Floor" aria-orientation="vertical"></div>
+  <div class="intro" id="intro">
+    <h1 data-p="name">Hunza Associates</h1>
+    <p class="sub">Apartments and sky villas facing the Margalla Hills</p>
+    <p id="tagline"></p>
+    <p class="legend" id="legend" hidden></p>
+    <div class="heroActs">
+      <a class="btn heroGo" href="#visit">Book a visit</a>
+      <button class="avBtn" id="avBtn">Show available floors</button>
+      <div class="ctrl" id="ctrl" hidden>
+        <button class="sq" id="tL" aria-label="Turn the tower left"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button>
+        <button class="sq" id="tR" aria-label="Turn the tower right"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="dock" id="dock"></div>
+  <div class="rail" id="rail" aria-hidden="true"></div>
+  <article class="card" id="card" aria-live="polite" hidden>
+    <button class="x" id="cardClose" aria-label="Close floor details">&times;</button>
+    <h2 id="cFloor"></h2>
+    <p class="type" id="cType"></p>
+    <dl id="cFacts"></dl>
+    <div class="acts">
+      <button class="btn" id="cLook">Look inside</button>
+      <button class="sq" id="cUp" aria-label="One floor up"><svg viewBox="0 0 20 20"><path d="M4 13l6-6 6 6"/></svg></button>
+      <button class="sq" id="cDown" aria-label="One floor down"><svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></button>
+    </div>
+    <div class="cFoot"><button class="textBtn" id="cPdf">Brochure of this floor</button><button class="textBtn" id="cSave" data-save="">Save floor</button></div>
+  </article>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <img src="images/photos/living.webp" alt="Bright living room with tall windows over a city">
+  <div>
+    <h2>Homes above Islamabad, from two bedrooms to sky villas</h2>
+    <p id="resLead"></p>
+    <dl id="aboutFacts"></dl>
+    <a class="btn" href="#floors">See every floor</a>
+  </div>
+</section>
+
+<!-- ================= RESIDENCES ================= -->
+<section class="res" id="residences">
+  <div class="resText">
+    <div class="head"><h2>Choose your home</h2><p>Four layouts. Open one to see its floor plan, room by room.</p></div>
+    <div id="types"></div>
+  </div>
+</section>
+
+<!-- ================= HOME FINDER ================= -->
+<section class="find" id="finder">
+  <div class="findIn">
+    <div class="findAsk">
+      <h2>Find a home that fits</h2>
+      <label for="qBudget">Budget up to <output id="qBudgetV"></output></label>
+      <input type="range" id="qBudget">
+      <p class="lbl" id="qTypeL">Kind of home</p>
+      <div class="seg" id="qType" role="group" aria-labelledby="qTypeL"></div>
+      <p class="lbl" id="qHighL">Height in the tower</p>
+      <div class="seg" id="qHigh" role="group" aria-labelledby="qHighL"><button data-h="">Any</button><button data-h="low">Lower</button><button data-h="mid">Middle</button><button data-h="top">Upper</button></div>
+    </div>
+    <div class="findOut" aria-live="polite"><p id="qCount"></p><ol id="qList"></ol></div>
+  </div>
+</section>
+
+<!-- ================= INSIDE ================= -->
+<section class="gal" id="interiors">
+  <div class="head"><h2>Inside the apartment</h2><p>Choose a picture to see it large, or look around the apartment in 360 degrees.</p></div>
+  <div class="mosaic" id="mosaic"></div>
+  <p class="galEnd"><button class="btn" id="gTour">Open the 360 tour</button><span>Photos show the style of interior, not the finished homes.</span></p>
+</section>
+
+<!-- ================= FLOOR PLANS ================= -->
+<section class="plans" id="plans">
+  <div class="head">
+    <h2>Floor plans</h2>
+    <p>Choose a home, then a room to find it on the plan.</p>
+  </div>
+  <div class="tabs" id="planTabs" role="group" aria-label="Apartment type"></div>
+  <div class="planBox">
+    <div id="planArt"></div>
+    <div class="planSide">
+      <h3 id="planName"></h3>
+      <p id="planFacts"></p>
+      <ol id="planRooms"></ol>
+      <button class="btn" id="planFloors">See floors with this plan</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FLOORS ================= -->
+<section class="floors" id="floors">
+  <div class="head">
+    <h2>Every floor</h2>
+    <p>Choose a floor to light it on the tower, or save a few and compare them.</p>
+  </div>
+  <div class="filters" id="filters">
+    <div role="group" aria-label="Apartment type" id="fType"></div>
+    <label class="check"><input type="checkbox" id="fAvail"> Available only</label>
+    <output id="fCount"></output>
+  </div>
+  <ol id="list"></ol>
+  <button class="more" id="more">Show all floors</button>
+</section>
+
+<!-- ================= AMENITIES ================= -->
+<section class="amen" id="amenities">
+  <div class="head">
+    <h2>What comes with your home</h2>
+    <p>Choose a level to find it on the tower.</p>
+  </div>
+  <div class="amPics">
+    <figure><img src="images/photos/pool.webp" alt="Indoor pool with soft lighting" loading="lazy"><figcaption>Indoor pool</figcaption></figure>
+    <figure><img src="images/photos/gymview.webp" alt="Gym with windows over the city" loading="lazy"><figcaption>Gym</figcaption></figure>
+  </div>
+  <div class="amBox">
+    <div id="amArt"></div>
+    <div id="amList"></div>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section class="loc" id="location">
+  <figure class="cityPic"><img src="images/photos/islamabad.jpg" alt="Faisal Mosque and the Centaurus towers in Islamabad, below the Margalla Hills" loading="lazy"><figcaption>Faisal Mosque and the Centaurus. Photo: <a href="https://commons.wikimedia.org/wiki/File:Icons_of_Islamabad.jpg" target="_blank" rel="noopener">Ghezwan274</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+  <div class="head">
+    <h2>Close to the city, close to the hills</h2>
+    <p>Choose a place to find it on the map.</p>
+  </div>
+  <div class="tabs" id="mapTabs" role="group" aria-label="Kind of place"></div>
+  <div class="locBox">
+    <div id="mapArt"></div>
+    <div class="locSide">
+      <h3 id="mapAddr"></h3>
+      <ol id="mapList"></ol>
+      <a class="btn" id="mapGo" target="_blank" rel="noopener" hidden>Open in Google Maps</a>
+    </div>
+  </div>
+  <p class="mapNote" id="mapNote">Distances and drive times are estimates in light traffic.</p>
+</section>
+
+<!-- ================= PAYMENT ================= -->
+<section class="pay" id="payment">
+  <div class="head">
+    <h2>Plan your payments</h2>
+    <p>Move the sliders to see what you would pay, and when.</p>
+  </div>
+  <div class="payBox">
+    <div class="payIn">
+      <label for="pFloor">Floor</label>
+      <select id="pFloor"></select>
+      <label for="pDown">Down payment <output id="pDownV"></output></label>
+      <input type="range" id="pDown">
+      <label for="pHand">Paid at possession <output id="pHandV"></output></label>
+      <input type="range" id="pHand">
+      <p class="lbl" id="pEveryL">Instalments</p>
+      <div class="seg" id="pEvery" role="group" aria-labelledby="pEveryL"><button data-m="1">Monthly</button><button data-m="3">Every 3 months</button></div>
+    </div>
+    <div class="payOut" aria-live="polite">
+      <p id="pEachL"></p>
+      <p class="big" id="pEach"></p>
+      <p class="tot">Starting price of this floor: <b id="pTotal"></b></p>
+      <div id="pBar" aria-hidden="true"></div>
+      <ul id="pRows"></ul>
+      <div class="payActs"><button class="btn" id="pAsk">Ask about this payment plan</button><button class="textBtn" id="pPdf">Brochure of this floor</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APPROVALS AND PROGRESS ================= -->
+<section class="trust" id="trust">
+  <div class="head">
+    <h2>Check before you buy</h2>
+    <p>How a purchase goes, and the papers worth seeing with your own eyes.</p>
+  </div>
+  <div id="howBox"><h3>Five steps to your home</h3><ol class="steps">
+    <li><b>Choose a floor</b><span>Use the tower, the finder or the floor list, and save the ones you like.</span></li>
+    <li><b>Visit us</b><span>Pick a day and time below and we confirm it on WhatsApp.</span></li>
+    <li><b>Check the papers</b><span>Take your time, and bring your lawyer if you have one.</span></li>
+    <li><b>Agree the payment plan</b><span>Get the price, dates and instalments in writing before you pay.</span></li>
+    <li><b>Book the home</b><span>Your down payment reserves it. Always ask for a signed receipt.</span></li>
+  </ol></div>
+  <div id="askBox"><h3>Papers to ask for</h3><ul class="papers">
+    <li><b>Land title</b><span>Who owns the plot, and that it is free of claims.</span></li>
+    <li><b>Approved building plan</b><span>The stamped drawings, with the number of floors.</span></li>
+    <li><b>Permission to sell</b><span>The no-objection certificate for this project.</span></li>
+    <li><b>Sale agreement</b><span>Your floor, size, price, possession date and what happens if it is late.</span></li>
+  </ul><p class="tip">Confirm each one with the office that issued it.</p></div>
+  <div id="prBox"><h3>Building progress</h3><ol id="prList"></ol><p id="prDate"></p><div class="pics" id="prPics"></div></div>
+  <div id="apBox"><h3>Approvals</h3><ul id="apList"></ul></div>
+  <div id="paBox"><h3>Earlier projects</h3><div class="pics" id="paList"></div></div>
+</section>
+
+<!-- ================= SITE VISIT ================= -->
+<section class="visit" id="visit">
+  <div class="head">
+    <h2>Book a visit</h2>
+    <p id="vPlace"></p>
+  </div>
+  <div class="visitBox">
+    <form id="vForm">
+      <fieldset><legend>Day</legend><div class="pickRow" id="vDays"></div></fieldset>
+      <fieldset><legend>Time</legend><div class="pickRow" id="vTimes"></div></fieldset>
+      <div class="two">
+        <label>People<select id="vPeople"></select></label>
+        <label>Floor you like<select id="vFloor"></select></label>
+        <label>Your name<input id="vName" autocomplete="name" placeholder="Optional"></label>
+      </div>
+    </form>
+    <div class="ticket">
+      <h3>Your message</h3>
+      <p id="vText"></p>
+      <p id="vErr" role="alert"></p>
+      <a class="btn" id="vSend" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <p class="small">Your visit is booked once we confirm it on WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUESTIONS ================= -->
+<section class="faq" id="faq">
+  <div class="head"><h2>Questions buyers ask</h2></div>
+  <div id="faqList"></div>
+</section>
+
+<!-- ================= ENQUIRY ================= -->
+<section class="enq" id="enquire">
+  <div>
+    <h2>Ask about a floor</h2>
+    <p class="lead">Pick a floor and the message writes itself. Change anything you like, then send it on WhatsApp.</p>
+    <dl class="contact" id="contact"></dl>
+  </div>
+  <form id="form">
+    <label for="eFloor">Floor</label>
+    <select id="eFloor"></select>
+    <label for="eName">Your name <small>optional</small></label>
+    <input id="eName" autocomplete="name">
+    <label for="eMsg">Message</label>
+    <textarea id="eMsg" rows="5"></textarea>
+    <div class="acts">
+      <a class="btn" id="eSend" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button type="button" class="btn ghost" id="eCopy">Copy message</button>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="fPhoto">
+    <img src="images/photos/centaurus.jpg" alt="The Centaurus towers in Islamabad at sunset" loading="lazy">
+    <div><h2>Come and see it for yourself</h2><p>Visit us in <span data-p="location"></span> and we will walk you through the homes, the plans and the papers.</p><a class="btn" href="#visit">Book a visit</a></div>
+    <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:First_Mega_Mall_of_Islamabad_-_Centaurus.JPG" target="_blank" rel="noopener">Obaid747</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></small>
+  </div>
+  <div class="fMain">
+    <div class="fLead"><p class="fname" data-p="name">Hunza Associates</p><p>A project by <span data-p="builder"></span>, <span data-p="location"></span>.</p></div>
+    <nav class="fCol" aria-label="Homes"><h3>Homes</h3><a href="#residences">Residences</a><a href="#plans">Floor plans</a><a href="#floors">Every floor</a><a href="#payment">Payment</a></nav>
+    <nav class="fCol" aria-label="Building"><h3>Building</h3><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#trust">How to buy</a><a href="#faq">Questions</a></nav>
+    <div class="fCol fTalk"><h3>Talk to us</h3><div id="fTalk"></div></div>
+  </div>
+  <div class="fEnd"><div>
+    <p>&copy; <span id="year"></span> <span data-p="builder"></span><span id="permitLine" hidden>. Advertising permit number: <span id="permit"></span></span></p>
+    <p>Building images are artist's impressions, and interior and amenity photos show style only. Prices, availability, layouts and sizes can change and are confirmed in your written agreement.</p>
+  </div></div>
+</footer>
+
+<!-- ================= INSIDE VIEW ================= -->
+<div class="inside" id="inside" role="dialog" aria-modal="true" aria-label="Inside view" hidden>
+  <canvas id="pano" tabindex="0" aria-label="360 degree view. Drag or use the arrow keys to look around."></canvas>
+  <p class="load" id="load" role="status">Opening the apartment</p>
+  <button class="pill back" id="back"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg>Back to tower</button>
+  <div class="zoom">
+    <button class="sq" id="zIn" aria-label="Zoom in"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button>
+    <button class="sq" id="zOut" aria-label="Zoom out"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+  </div>
+  <div class="roomsNav" id="roomsNav" role="group" aria-label="Room"></div>
+  <p class="hint" id="hint">Drag to look around</p>
+  <aside class="panel">
+    <div class="pHead">
+      <div><h2 id="iFloor"></h2><p id="iType"></p></div>
+      <div class="pNav">
+        <button class="sq" id="iUp" aria-label="One floor up"><svg viewBox="0 0 20 20"><path d="M4 13l6-6 6 6"/></svg></button>
+        <button class="sq" id="iDown" aria-label="One floor down"><svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></button>
+      </div>
+    </div>
+    <dl id="iFacts"></dl>
+    <button class="btn" id="iAsk">Ask about this floor</button>
+    <p class="note" id="iNote"></p>
+  </aside>
+</div>
+
+<!-- ================= BROCHURE ================= -->
+<div class="bro" id="bro" role="dialog" aria-modal="true" aria-label="Brochure" hidden>
+  <div class="bBar">
+    <select id="bFloor" aria-label="Floor"></select>
+    <button class="btn" id="bPrint">Print or save as PDF</button>
+    <p>For a PDF, choose "Save as PDF" as the printer.</p>
+    <button class="x" id="bClose">Close</button>
+  </div>
+  <div id="bPages"></div>
+</div>
+
+<!-- ================= QUICK CONTACT ================= -->
+<div class="quick" id="quick"><a id="qCall">Call</a><a id="qWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 8.6c0 3.4 3 6.4 6.400 6.400l1-1.800-2.200-1.100-1 1c-1.100-.5-1.900-1.300-2.400-2.400l1-1L10.700 7.600z"/></svg>WhatsApp</a><a href="#visit">Book a visit</a></div>
+
+<!-- ================= SAVED FLOORS ================= -->
+<dialog class="cmp" id="cmp" aria-labelledby="cmpT">
+  <div class="cmpTop"><h2 id="cmpT">Your saved floors</h2><button class="x" id="cmpX" aria-label="Close saved floors">&times;</button></div>
+  <div id="cmpBody"></div>
+</dialog>
+<dialog class="zoomBox" id="zoomBox" aria-label="Interior picture">
+  <img id="zImg" alt=""><p id="zCap"></p>
+  <button class="x" id="zX" aria-label="Close picture">&times;</button>
+  <button class="sq" id="zPrev" aria-label="Previous picture"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button>
+  <button class="sq" id="zNext" aria-label="Next picture"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button>
+</dialog>
+
+<noscript><p class="noscript">This page needs JavaScript to show the floors.</p></noscript>
+<script src="floors.js"></script>
+<script src="plans.js"></script>
+<script src="area.js"></script>
+<script src="company.js"></script>
+<script src="js/panorama.js"></script>
+<script src="js/main.js"></script>
+<script src="js/homes.js"></script>
+<script src="js/map.js"></script>
+<script src="js/around.js"></script>
+<script src="js/trust.js"></script>
+<script src="js/brochure.js"></script>
+<script src="js/extras.js"></script>
+</body>
+</html>
